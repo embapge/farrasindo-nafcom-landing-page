@@ -1,6 +1,8 @@
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "./ui/button";
-import { ImageWithFallback } from "./figma/ImageWithFallback";
+import Image from "next/image";
+import HomeBanner from "../../public/images/home-banner.jpg";
+import HomeBannerBG from "../../public/images/home-banner-bg.jpg";
 
 export function Hero() {
   return (
@@ -19,8 +21,8 @@ export function Hero() {
             clipPath: "polygon(0 0, 100% 0, 100% 85%, 0 100%)",
           }}
         >
-          <ImageWithFallback
-            src="https://images.unsplash.com/photo-1619486219569-ecd80122d117?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb25zdHJ1Y3Rpb24lMjBidWlsZGluZyUyMHNpdGV8ZW58MXx8fHwxNzYwNDkwNDI3fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+          <Image
+            src={HomeBannerBG}
             alt="Construction site"
             className="w-full h-full object-cover"
           />
@@ -32,7 +34,7 @@ export function Hero() {
       </div>
 
       {/* Content */}
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="container mx-auto p-4 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
           <div>
@@ -50,14 +52,16 @@ export function Hero() {
             </div>
 
             <h1 className="font-display text-6xl md:text-8xl text-white mb-6 leading-tight">
-              Membangun
+              Konstruksi
               <br />
-              <span style={{ color: "var(--nafcon-gold)" }}>Masa Depan</span>
+              <span style={{ color: "var(--nafcon-gold)" }}>Cepat Presisi</span>
             </h1>
 
             <p className="text-xl text-white/90 mb-8 max-w-lg">
-              Solusi konstruksi terpercaya untuk proyek renovasi, design &
-              build, dan management konstruksi dengan standar kualitas terbaik.
+              PT Nafcon Konstruksi Indonesia menghadirkan layanan konstruksi
+              yang mengutamakan kecepatan, ketepatan, dan kualitas. Dengan tim
+              profesional dan standar kerja modern, setiap proyek dieksekusi
+              secara efisien dan hasilnya tetap presisi.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
@@ -111,10 +115,10 @@ export function Hero() {
               }}
             >
               <div className="mb-6">
-                <ImageWithFallback
-                  src="https://images.unsplash.com/photo-1541008022357-e6195d1af8cc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb25jcmV0ZSUyMHN0cnVjdHVyZSUyMG1vZGVybnxlbnwxfHx8fDE3NjA1MDgyOTN8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-                  alt="Modern structure"
-                  className="w-full h-64 object-cover rounded-2xl"
+                <Image
+                  src={HomeBanner}
+                  alt="Construction site"
+                  className="w-full h-full object-cover"
                 />
               </div>
               <h3 className="font-display text-2xl text-white mb-2">

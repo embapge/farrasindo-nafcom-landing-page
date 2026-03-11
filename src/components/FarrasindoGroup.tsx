@@ -1,15 +1,17 @@
 import { Truck, Mountain, Package, CircleDot } from "lucide-react";
-import { ImageWithFallback } from "./figma/ImageWithFallback";
+import Image from "next/image";
+import FPCP from "../../public/images/DJI_0278.jpg";
+import FPSplit from "../../public/images/DJI_0278.jpg";
+import FPAlatBerat from "../../public/images/IMG_6998.jpg";
 
 export function FarrasindoGroup() {
   const subsidiaries = [
     {
       icon: Truck,
-      title: "Sewa Alat Berat Concrete",
+      title: "Concrete Machinery",
       description:
         "Penyediaan alat berat concrete modern untuk mendukung kelancaran proyek konstruksi Anda.",
-      image:
-        "https://images.unsplash.com/photo-1690719744562-249937b9c03a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb25jcmV0ZSUyMG1peGVyJTIwdHJ1Y2t8ZW58MXx8fHwxNzYwNTA4NjM1fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      image: FPCP,
       color: "var(--nafcon-red)",
       features: ["Concrete Mixer", "Concrete Pump", "Batching Plant"],
     },
@@ -18,20 +20,22 @@ export function FarrasindoGroup() {
       title: "Produksi Split",
       description:
         "Produksi split berkualitas tinggi dengan berbagai ukuran sesuai kebutuhan konstruksi.",
-      image:
-        "https://images.unsplash.com/photo-1649796877686-847d6bdeea6b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxncmF2ZWwlMjBhZ2dyZWdhdGUlMjBjb25zdHJ1Y3Rpb258ZW58MXx8fHwxNzYwNTA4NjM2fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-      color: "var(--nafcon-maroon)",
+      image: FPSplit,
+      color: "var(--nafcon-green)",
       features: ["Split 1-2", "Split 2-3", "Abu Batu"],
     },
     {
       icon: Package,
-      title: "Batu Pasir",
+      title: "Alat Berat",
       description:
-        "Penyediaan batu pasir premium untuk berbagai keperluan konstruksi dan bangunan.",
-      image:
-        "https://images.unsplash.com/photo-1760045788252-d8d386ea1d12?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzYW5kJTIwY29uc3RydWN0aW9uJTIwbWF0ZXJpYWx8ZW58MXx8fHwxNzYwNTA4NjM4fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-      color: "var(--nafcon-pink)",
-      features: ["Pasir Beton", "Pasir Pasang", "Pasir Urug"],
+        "Dengan memiliki armada alat berat sendiri dapat memudahkan pengerjaan setiap project.",
+      image: FPAlatBerat,
+      color: "var(--nafcon-gold)",
+      features: [
+        "Mobie Crane 7Ton, s/d 55 Ton",
+        "Rough Crane",
+        "Foldable Crane",
+      ],
     },
   ];
 
@@ -92,7 +96,7 @@ export function FarrasindoGroup() {
                 >
                   {/* Image Section */}
                   <div className="relative h-64 overflow-hidden">
-                    <ImageWithFallback
+                    <Image
                       src={subsidiary.image}
                       alt={subsidiary.title}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"

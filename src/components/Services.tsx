@@ -1,5 +1,5 @@
 import { Wrench, Compass, ClipboardCheck, ArrowRight } from "lucide-react";
-import { ImageWithFallback } from "./figma/ImageWithFallback";
+import Image from "next/image";
 
 export function Services() {
   const services = [
@@ -79,7 +79,7 @@ export function Services() {
               <div className="md:row-span-2 group">
                 <div className="relative h-full rounded-3xl overflow-hidden bg-white shadow-xl hover:shadow-2xl transition-all">
                   <div className="relative h-150 md:h-full overflow-hidden">
-                    <ImageWithFallback
+                    <Image
                       src={firstService.image}
                       alt={firstService.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
@@ -132,7 +132,7 @@ export function Services() {
                   <div className="grid md:grid-cols-5 h-full">
                     {/* Image Side */}
                     <div className="md:col-span-2 relative h-64 md:h-full overflow-hidden">
-                      <ImageWithFallback
+                      <Image
                         src={service.image}
                         alt={service.title}
                         className="w-full h-full max-h-[320px] object-cover group-hover:scale-105 transition-transform duration-700"

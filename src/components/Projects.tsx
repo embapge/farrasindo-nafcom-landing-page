@@ -1,5 +1,5 @@
-import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { Building2, Home, Factory, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 
 export function Projects() {
   const projects = [
@@ -64,7 +64,7 @@ export function Projects() {
             return (
               <div className="md:row-span-2 group relative rounded-3xl overflow-hidden cursor-pointer bg-black">
                 <div className="relative h-[380px] md:h-full md:min-h-[600px]">
-                  <ImageWithFallback
+                  <Image
                     src={firstProject.image}
                     alt={firstProject.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-60"
@@ -122,7 +122,7 @@ export function Projects() {
                 className="group relative rounded-3xl overflow-hidden cursor-pointer bg-black"
               >
                 <div className="relative h-80">
-                  <ImageWithFallback
+                  <Image
                     src={project.image}
                     alt={project.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-60"
@@ -132,10 +132,7 @@ export function Projects() {
                   <div
                     className="absolute inset-0 opacity-80"
                     style={{
-                      background:
-                        index === 0
-                          ? `linear-gradient(180deg, transparent 40%, var(--nafcon-maroon) 100%)`
-                          : `linear-gradient(180deg, transparent 40%, var(--nafcon-pink) 100%)`,
+                      background: `linear-gradient(180deg, transparent 40%, var(--nafcon-red) 100%)`,
                     }}
                   ></div>
 

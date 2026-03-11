@@ -1,6 +1,8 @@
-import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
-import { Button } from './ui/button';
+import { useState, useEffect } from "react";
+import { Menu, X } from "lucide-react";
+import { Button } from "./ui/button";
+import Image from "next/image";
+import NafconLogo from "../../public/images/nafcon-logo.png";
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -10,25 +12,25 @@ export function Header() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const menuItems = [
-    { label: 'Beranda', href: '#home' },
-    { label: 'Tentang', href: '#about' },
-    { label: 'Layanan', href: '#services' },
-    { label: 'Proyek', href: '#projects' },
-    { label: 'Kontak', href: '#contact' },
+    { label: "Beranda", href: "#home" },
+    { label: "Tentang", href: "#about" },
+    { label: "Layanan", href: "#services" },
+    { label: "Proyek", href: "#projects" },
+    { label: "Kontak", href: "#contact" },
   ];
 
   return (
-    <header 
+    <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-white/95 backdrop-blur-xl shadow-lg py-4' 
-          : 'bg-transparent py-6'
+        isScrolled
+          ? "bg-white/95 backdrop-blur-xl shadow-lg py-4"
+          : "bg-transparent py-6"
       }`}
     >
       <div className="container mx-auto px-4">
@@ -36,16 +38,15 @@ export function Header() {
           {/* Logo */}
           <a href="#home" className="flex items-center group">
             <div className="relative">
-              <span 
-                className={`font-display text-3xl transition-colors ${
-                  isScrolled ? 'text-[var(--nafcon-red)]' : 'text-white'
-                }`}
-              >
-                NAFCON
-              </span>
-              <div 
+              <Image
+                src={NafconLogo}
+                width={140}
+                className="h-full"
+                alt="Nafcon Logo"
+              />
+              <div
                 className="absolute -bottom-1 left-0 h-0.5 w-0 group-hover:w-full transition-all duration-300"
-                style={{ backgroundColor: 'var(--nafcon-red)' }}
+                style={{ backgroundColor: "var(--nafcon-red)" }}
               ></div>
             </div>
           </a>
@@ -57,15 +58,19 @@ export function Header() {
                 key={item.label}
                 href={item.href}
                 className={`relative py-2 transition-colors group ${
-                  isScrolled 
-                    ? 'text-gray-700 hover:text-[var(--nafcon-red)]' 
-                    : 'text-white hover:text-[var(--nafcon-gold)]'
+                  isScrolled
+                    ? "text-gray-700 hover:text-[var(--nafcon-red)]"
+                    : "text-white hover:text-[var(--nafcon-gold)]"
                 }`}
               >
                 {item.label}
-                <div 
+                <div
                   className="absolute -bottom-1 left-0 h-0.5 w-0 group-hover:w-full transition-all duration-300"
-                  style={{ backgroundColor: isScrolled ? 'var(--nafcon-red)' : 'var(--nafcon-gold)' }}
+                  style={{
+                    backgroundColor: isScrolled
+                      ? "var(--nafcon-red)"
+                      : "var(--nafcon-gold)",
+                  }}
                 ></div>
               </a>
             ))}
@@ -73,11 +78,11 @@ export function Header() {
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <Button 
+            <Button
               className={`rounded-full px-6 transition-all hover:scale-105 ${
                 isScrolled
-                  ? 'bg-[var(--nafcon-red)] hover:bg-[var(--nafcon-maroon)] text-white'
-                  : 'bg-white text-[var(--nafcon-red)] hover:bg-gray-100'
+                  ? "bg-[var(--nafcon-red)] hover:bg-[var(--nafcon-maroon)] text-white"
+                  : "bg-white text-[var(--nafcon-red)] hover:bg-gray-100"
               }`}
               asChild
             >
@@ -92,14 +97,14 @@ export function Header() {
             aria-label="Toggle menu"
           >
             {isMenuOpen ? (
-              <X 
-                className="w-6 h-6" 
-                style={{ color: isScrolled ? 'var(--nafcon-red)' : 'white' }} 
+              <X
+                className="w-6 h-6"
+                style={{ color: isScrolled ? "var(--nafcon-red)" : "white" }}
               />
             ) : (
-              <Menu 
-                className="w-6 h-6" 
-                style={{ color: isScrolled ? 'var(--nafcon-red)' : 'white' }} 
+              <Menu
+                className="w-6 h-6"
+                style={{ color: isScrolled ? "var(--nafcon-red)" : "white" }}
               />
             )}
           </button>
@@ -114,16 +119,16 @@ export function Header() {
                   key={item.label}
                   href={item.href}
                   className={`py-2 px-4 rounded-xl transition-all hover:bg-white/10 ${
-                    isScrolled 
-                      ? 'text-gray-700 hover:text-[var(--nafcon-red)]' 
-                      : 'text-white hover:text-[var(--nafcon-gold)]'
+                    isScrolled
+                      ? "text-gray-700 hover:text-[var(--nafcon-red)]"
+                      : "text-white hover:text-[var(--nafcon-gold)]"
                   }`}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item.label}
                 </a>
               ))}
-              <Button 
+              <Button
                 className="bg-[var(--nafcon-red)] hover:bg-[var(--nafcon-maroon)] text-white w-full rounded-xl"
                 asChild
               >

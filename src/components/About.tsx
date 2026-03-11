@@ -1,5 +1,6 @@
 import { Award, Users, Shield, Zap } from "lucide-react";
-import { ImageWithFallback } from "./figma/ImageWithFallback";
+import Image from "next/image";
+import AboutBanner from "../../public/images/DSCN2885.jpg";
 
 export function About() {
   const values = [
@@ -35,22 +36,26 @@ export function About() {
                 className="font-display text-5xl md:text-6xl mb-8 leading-tight"
                 style={{ color: "var(--nafcon-gray-dark)" }}
               >
-                Mitra Terpercaya untuk Solusi{" "}
-                <span style={{ color: "var(--nafcon-red)" }}>Konstruksi</span>
+                Standar Baru dalam{" "}
+                <span style={{ color: "var(--nafcon-red)" }}>Konstruksi</span>{" "}
+                Modern
               </h2>
 
               <div className="space-y-6 mb-12">
-                <p className="text-gray-600 text-lg">
-                  Nafcon adalah perusahaan konstruksi profesional yang merupakan
-                  bagian dari <strong>Farrasindo Group</strong>, sebuah grup
-                  perusahaan terkemuka di bidang concrete dan konstruksi.
+                <p className="text-gray-600 text-lg text-justify">
+                  PT Nafcon Konstruksi Indonesia adalah anak perusahaan
+                  Farrasindo Group yang bergerak di jasa konstruksi untuk proyek
+                  infrastruktur, bangunan industri, dan komersial. Nafcon unggul
+                  karena mendapat support penuh dari seluruh lini bisnis
+                  Farrasindo Group, mulai dari pasokan material beton, armada
+                  truck mixer, hingga alat berat.
                 </p>
 
-                <p className="text-gray-600 text-lg">
-                  Dengan pengalaman lebih dari 15 tahun, kami menyediakan
-                  layanan renovasi & konstruksi, design & build, serta
-                  management konstruksi yang didukung oleh tim ahli dan
-                  teknologi terkini.
+                <p className="text-gray-600 text-lg  text-justify">
+                  Dengan dukungan internal yang kuat ini, Nafcon bisa bekerja
+                  lebih cepat, lebih efisien, dan lebih terkontrol, tanpa
+                  bergantung pada pihak luar. Hasilnya: proyek lebih aman,
+                  timeline lebih terjaga, dan kualitas jauh lebih konsisten.
                 </p>
               </div>
 
@@ -87,8 +92,8 @@ export function About() {
 
               {/* Main Image */}
               <div className="relative rounded-3xl overflow-hidden shadow-2xl">
-                <ImageWithFallback
-                  src="https://images.unsplash.com/photo-1541008022357-e6195d1af8cc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb25jcmV0ZSUyMHN0cnVjdHVyZSUyMG1vZGVybnxlbnwxfHx8fDE3NjA1MDgyOTN8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+                <Image
+                  src={AboutBanner}
                   alt="Modern concrete structure"
                   className="w-full h-[600px] object-cover"
                 />
